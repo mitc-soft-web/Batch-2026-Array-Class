@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Batch26Class")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05e1d8918f14c6944159d3ea95156a966ee45729")]
 [assembly: System.Reflection.AssemblyProductAttribute("Batch26Class")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Batch26Class")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

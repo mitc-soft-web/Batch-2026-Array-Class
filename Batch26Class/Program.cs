@@ -1,19 +1,43 @@
-﻿int[] numbers = new int[10];
+﻿Console.Write("Enter the length of the block: ");
+int blocks = int.Parse(Console.ReadLine()!);
+
+Console.Write("Enter the length of the rows: ");
+int rows = int.Parse(Console.ReadLine()!);
+
+Console.Write("Enter the length of the columns: ");
+int columns = int.Parse(Console.ReadLine()!);
 
 
-numbers[0] = 5;
-numbers[1] = 7;
-numbers[2] = 1;
-numbers[3] = 2;
-numbers[4] = 10;
-numbers[5] = 3;
-numbers[6] = 4;
-numbers[7] = 9;
-numbers[8] = 15;
-numbers[9] = 20;
+int[,,] threeDArray = new int[blocks, rows, columns];
 
-for(int i = 0; i < numbers.Length; i++)
+for (int i = 0; i < blocks; i++)
 {
-   Console.WriteLine(numbers[i] * 5);
+   for (int j = 0; j < rows; j++)
+   {
+      for (int k = 0; k < columns; k++)
+      {
+         Console.Write($"Enter elements for Matrix[{i},{j},{k}]: ");
+         threeDArray[i, j, k] = int.Parse(Console.ReadLine()!);
+      }
+
+      Console.WriteLine();
+   }
+
+   Console.WriteLine();
+}
+
+for (int i = 0; i < blocks; i++)
+{
+   for (int j = 0; j < rows; j++)
+   {
+      for (int k = 0; k < columns; k++)
+      {
+         Console.Write(threeDArray[i, j, k] + " ");
+      }
+
+      Console.WriteLine();
+   }
+
+   Console.WriteLine();
 }
 

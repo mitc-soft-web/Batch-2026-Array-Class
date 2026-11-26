@@ -1,43 +1,104 @@
-﻿Console.Write("Enter the length of the block: ");
-int blocks = int.Parse(Console.ReadLine()!);
+﻿// Console.Write("Enter value for consumption: ");
+// double consumption;
 
-Console.Write("Enter the length of the rows: ");
-int rows = int.Parse(Console.ReadLine()!);
+// while (!(double.TryParse(Console.ReadLine(), out consumption) && consumption > 0))
+// {
+//     Console.WriteLine("Enter positive value: ");
+// }
 
-Console.Write("Enter the length of the columns: ");
-int columns = int.Parse(Console.ReadLine()!);
+// double totalBill;
+// if (consumption <= 100)
+// {
+//     totalBill = consumption * 50;
+// }
+// else if (consumption <= 200)
+// {
+//     totalBill = (100 * 50) + ((consumption - 100) * 75);
+// }
+// else
+// {
+//     totalBill = consumption * 100;
+// }
+
+// Console.WriteLine($"{consumption}kwh costs #{totalBill}");
+
+// Console.Write("Enter number for multiplication: ");
+// int number;
+
+// while (!(int.TryParse(Console.ReadLine(), out number) && number > 0))
+// {
+//     Console.WriteLine("Enter positive value: ");
+// }
+
+// int evenCount = 0;
+// int oddCount = 0;
+
+// for(int i = 1; i <= 12; i++)
+// {
+//     Console.WriteLine($"{number} x {i} = {number * i}");
+//     if((number * i % 2) == 0) evenCount++;
+//     if((number * i % 2) != 0) oddCount++;
+// }
+
+// Console.WriteLine($"The counts of even = {evenCount}");
+// Console.WriteLine($"The counts of odd = {oddCount}");
 
 
-int[,,] threeDArray = new int[blocks, rows, columns];
+double[] scores = new double[8];
 
-for (int i = 0; i < blocks; i++)
+
+double classAverage = 0;
+int passedAbove50 = 0;
+
+
+
+for (int i = 0; i < scores.Length; i++)
 {
-   for (int j = 0; j < rows; j++)
-   {
-      for (int k = 0; k < columns; k++)
-      {
-         Console.Write($"Enter elements for Matrix[{i},{j},{k}]: ");
-         threeDArray[i, j, k] = int.Parse(Console.ReadLine()!);
-      }
+    if (scores[i] < 0 && scores[i] > 100)
+    {
+        Console.WriteLine("Score must be between 0 and 100");
+        return;
+    }
 
-      Console.WriteLine();
-   }
+    Console.Write($"Enter score for student {i + 1}: ");
+    scores[i] = double.Parse(Console.ReadLine()!);
 
-   Console.WriteLine();
 }
 
-for (int i = 0; i < blocks; i++)
+double highestScore = scores[0];
+double lowestScore = scores[0];
+double totalScore = 0;
+
+for (int i = 0; i < scores.Length; i++)
 {
-   for (int j = 0; j < rows; j++)
-   {
-      for (int k = 0; k < columns; k++)
-      {
-         Console.Write(threeDArray[i, j, k] + " ");
-      }
+    totalScore += scores[i];
 
-      Console.WriteLine();
-   }
+    if (scores[i] < lowestScore)
+    {
+        lowestScore = scores[i];
+    }
+    if (scores[i] > highestScore)
+    {
+        highestScore = scores[i];
+    }
 
-   Console.WriteLine();
+    if (scores[i] >= 50) passedAbove50++;
+
+    classAverage = totalScore / scores.Length;
+
+
+}
+
+Console.WriteLine($"Highest score: {highestScore}");
+Console.WriteLine($"Lowest score: {lowestScore}");
+Console.WriteLine($"Class average: {classAverage}");
+Console.WriteLine($"Students passed: {passedAbove50}");
+
+for (int i = 0; i < scores.Length; i++)
+{
+    if (scores[i] > classAverage)
+    {
+        Console.Write(scores[i] + " ");
+    }
 }
 
